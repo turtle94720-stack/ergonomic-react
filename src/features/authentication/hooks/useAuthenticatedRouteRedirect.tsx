@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
 import { firebaseAuthInstance } from '../../../lib/firebase';
 import { useAuthStateRedirect } from './useAuthStateRedirect';
+import { RedirectToLoginPageParams } from '../utils/redirectToLoginPage';
 
-export const useAuthenticatedRouteRedirect = () => {
+export const useAuthenticatedRouteRedirect = (
+	options: Omit<RedirectToLoginPageParams, 'router'> = {},
+) => {
 	// ==== Component State ==== //
 	const [authStateIsLoading, setAuthStateIsLoading] = useState(true);
 
@@ -12,6 +15,7 @@ export const useAuthenticatedRouteRedirect = () => {
 		: ['authenticated' as const];
 	useAuthStateRedirect({
 		allowAuthStates,
+		...options,
 	});
 
 	// ==== Effects ==== //
