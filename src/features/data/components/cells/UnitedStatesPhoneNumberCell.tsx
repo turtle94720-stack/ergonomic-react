@@ -1,7 +1,6 @@
-import { yupX } from 'ergonomic';
+import { getHumanFriendlyPhoneNumber, yupX } from 'ergonomic';
 import { GeneralizedTableCellProps } from '../../types/GeneralizedTableCellProps';
 import { DefaultCell } from './DefaultCell';
-import { getFormattedPhoneNumberFromE164 } from '../../utils/getFormattedPhoneNumberFromE164';
 
 export const UnitedStatesPhoneNumberCell = (
 	props: GeneralizedTableCellProps,
@@ -10,7 +9,7 @@ export const UnitedStatesPhoneNumberCell = (
 		{...props}
 		formatValue={(value: unknown): string => {
 			const phoneNumberE164 = value as string;
-			return getFormattedPhoneNumberFromE164(phoneNumberE164);
+			return getHumanFriendlyPhoneNumber(phoneNumberE164);
 		}}
 		isValid={(value: unknown): boolean =>
 			yupX.unitedStatesPhoneNumber().isValidSync(value)
